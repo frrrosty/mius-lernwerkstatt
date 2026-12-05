@@ -1,0 +1,18 @@
+# Sammelt veraltete oder unsichere Abhängigkeiten einmal pro Woche (Montag früh).
+# Kleine Updates (minor, patch) kommen je Bereich gesammelt in einem Pull Request,
+# der bei grünen Prüfungen übernommen werden kann. Grosse Sprünge (major) kommen
+# einzeln. Updates der GitHub Actions kommen alle zusammen.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Europe/Zurich }
+    groups:
+      python-klein:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Europe/Zurich }
+    groups:
+      actions:
+        patterns: ["*"]
